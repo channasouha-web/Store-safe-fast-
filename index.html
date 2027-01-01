@@ -1,0 +1,352 @@
+```html
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe and Fast - បណ្តុំគេហទំព័រដែលមានសុវត្ថិភាព និងរហ័ស</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kantumruy Pro & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        khmer: ['"Kantumruy Pro"', 'sans-serif'],
+                        display: ['"Outfit"', '"Kantumruy Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0b0f19',
+                        cardbg: '#131b2e',
+                        cardborder: '#1f2d4d',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(19, 27, 46, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-modal {
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+        .glow-blue {
+            box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.45);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.45);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2d4d;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        /* Hide scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-[28rem] h-[28rem] bg-sky-500/15 rounded-full blur-[130px]"></div>
+        <div class="absolute top-1/3 -right-40 w-[28rem] h-[28rem] bg-emerald-500/10 rounded-full blur-[130px]"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[28rem] h-[28rem] bg-blue-600/10 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- 1. Header -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                
+                <!-- Brand & Tagline -->
+                <div class="flex items-center justify-between gap-3">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-500 p-[2px] shadow-lg glow-blue shrink-0">
+                            <div class="w-full h-full bg-[#0b0f19] rounded-[14px] flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+                                <i data-lucide="zap" class="w-3.5 h-3.5 text-sky-400 absolute -bottom-0.5 -right-0.5 fill-sky-400"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h1 class="font-display font-extrabold text-xl tracking-tight text-white leading-none group-hover:text-sky-400 transition-colors">
+                                Safe <span class="text-emerald-400">and</span> Fast
+                            </h1>
+                            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">បណ្តុំគេហទំព័រដែលមានសុវត្ថិភាព និងរហ័ស</p>
+                        </div>
+                    </a>
+
+                    <!-- Mobile Add Button -->
+                    <button onclick="openSiteModal()" class="md:hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 text-white text-xs font-bold shadow-lg glow-blue active:scale-95 transition-all shrink-0">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>បន្ថែម</span>
+                    </button>
+                </div>
+
+                <!-- Search Bar & Desktop Add Button -->
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="relative flex-1 md:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="searchInput" placeholder="ស្វែងរកគេហទំព័រ..." 
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all">
+                    </div>
+
+                    <button onclick="openSiteModal()" class="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-white text-sm font-bold shadow-lg glow-blue transition-all active:scale-95 shrink-0">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>បន្ថែម Website</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- Hero Mini Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+                    <span>ផ្ទាំងបង្ហាញគេហទំព័រ</span>
+                    <span id="siteCountBadge" class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-display font-bold">0</span>
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">ចុចលើប៊ូតុង <span class="text-emerald-400 font-medium">«បើកមើល»</span> ដើម្បីចូលទៅកាន់គេហទំព័រ ឬបន្ថែម Block ថ្មីៗដោយខ្លួនឯង។</p>
+            </div>
+        </div>
+
+        <!-- 4. Category Filter Pills -->
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-8" id="categoryFilters">
+            <!-- Filter buttons injected by JS -->
+        </div>
+
+        <!-- 2. Block/Card Grid Layout -->
+        <div id="sitesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Website cards injected by JS -->
+        </div>
+
+        <!-- Empty State (shown if no sites match filter/search) -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center glass rounded-3xl border border-slate-800/80">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800/80 text-slate-400 flex items-center justify-center mb-4">
+                <i data-lucide="globe" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">មិនទាន់មានគេហទំព័រទេ</h3>
+            <p class="text-sm text-slate-400 mb-5 max-w-sm">សូមសាកល្បងស្វែងរកពាក្យផ្សេង ឬចុចប៊ូតុងខាងក្រោមដើម្បីបន្ថែម Block គេហទំព័រថ្មី។</p>
+            <button onclick="openSiteModal()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-bold transition-all">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>បន្ថែម Website ដំបូង</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- 5. Footer -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-[#080b14]/90 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
+            <p>© 2027 <span class="text-white font-display font-bold">Safe <span class="text-emerald-400">and</span> Fast</span>. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+            <p class="flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                <span>ទិន្នន័យត្រូវបានរក្សាទុកដោយសុវត្ថិភាពក្នុង Browser របស់អ្នក</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- 3. Interactive Add / Edit Modal -->
+    <div id="siteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto glass-modal rounded-3xl shadow-2xl">
+            
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#0f172a]/95 border-b border-slate-800">
+                <h3 id="modalTitle" class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-sky-400"></i>
+                    <span>បន្ថែម Website ថ្មី</span>
+                </h3>
+                <button onclick="closeSiteModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="siteForm" onsubmit="saveSite(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editSiteId">
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">ឈ្មោះគេហទំព័រ (Website Name) <span class="text-rose-400">*</span></label>
+                    <input type="text" id="siteName" required placeholder="ឧ. Mobile Legends Top-Up"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">តំណភ្ជាប់ (Website URL) <span class="text-rose-400">*</span></label>
+                    <input type="url" id="siteUrl" required placeholder="https://example.com"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors font-display">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">ប្រភេទ (Category)</label>
+                        <select id="siteCategory" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500 transition-colors">
+                            <option value="Game Top-Up">Game Top-Up</option>
+                            <option value="ហាងទំនិញ">ហាងទំនិញ (Store)</option>
+                            <option value="សេវាកម្ម">សេវាកម្ម (Service)</option>
+                            <option value="បណ្តាញសង្គម">បណ្តាញសង្គម (Social)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">ពណ៌លម្អ (Theme Accent)</label>
+                        <div class="flex items-center gap-2 pt-1.5" id="colorPicker">
+                            <button type="button" data-color="sky" onclick="selectColor('sky')" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 ring-2 ring-white ring-offset-2 ring-offset-slate-900 transition-all"></button>
+                            <button type="button" data-color="emerald" onclick="selectColor('emerald')" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 opacity-70 hover:opacity-100 transition-all"></button>
+                            <button type="button" data-color="purple" onclick="selectColor('purple')" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-indigo-600 opacity-70 hover:opacity-100 transition-all"></button>
+                            <button type="button" data-color="amber" onclick="selectColor('amber')" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 opacity-70 hover:opacity-100 transition-all"></button>
+                            <button type="button" data-color="rose" onclick="selectColor('rose')" class="color-dot w-8 h-8 rounded-full bg-gradient-to-br from-rose-400 to-red-600 opacity-70 hover:opacity-100 transition-all"></button>
+                        </div>
+                        <input type="hidden" id="siteColor" value="sky">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">រូបភាព / Logo URL (ស្រេចចិត្ត)</label>
+                    <input type="url" id="siteImage" placeholder="https://... (ទុកទទេប្រសិនបើមិនមាន)"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors font-display">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">ការពិពណ៌នាខ្លី (Description) <span class="text-rose-400">*</span></label>
+                    <textarea id="siteDesc" rows="3" required placeholder="ពិពណ៌នាខ្លីអំពីគេហទំព័រនេះ..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center gap-3 pt-3">
+                    <button type="button" onclick="closeSiteModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition-colors">
+                        បោះបង់
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-white text-sm font-bold shadow-lg glow-blue transition-all active:scale-95">
+                        រក្សាទុក Block
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal (No browser confirm()) -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-sm glass-modal rounded-3xl p-6 text-center shadow-2xl border border-rose-500/30">
+            <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="trash-2" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">លុប Block គេហទំព័រនេះ?</h3>
+            <p class="text-xs text-slate-400 mb-6" id="deleteSiteNameLabel">តើអ្នកពិតជាចង់លុបគេហទំព័រនេះមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់ក្រោយបានទេ។</p>
+            <div class="flex gap-3">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition-colors">
+                    បោះបង់
+                </button>
+                <button onclick="confirmDeleteSite()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold shadow-lg transition-colors">
+                    លុបចោល
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 border border-slate-700 text-white text-sm font-medium shadow-2xl">
+        <i id="toastIcon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- JavaScript Application -->
+    <script>
+        const STORAGE_KEY = 'safe_and_fast_websites_v1';
+
+        const colorThemes = {
+            sky: {
+                gradient: 'from-sky-500 via-blue-600 to-indigo-600',
+                badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+                btn: 'from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500',
+                border: 'hover:border-sky-500/60',
+                icon: 'globe'
+            },
+            emerald: {
+                gradient: 'from-emerald-500 via-teal-600 to-cyan-600',
+                badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                btn: 'from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500',
+                border: 'hover:border-emerald-500/60',
+                icon: 'shopping-bag'
+            },
+            purple: {
+                gradient: 'from-purple-500 via-violet-600 to-indigo-600',
+                badge: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+                btn: 'from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500',
+                border: 'hover:border-purple-500/60',
+                icon: 'sparkles'
+            },
+            amber: {
+                gradient: 'from-amber-500 via-orange-500 to-red-500',
+                badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                btn: 'from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500',
+                border: 'hover:border-amber-500/60',
+                icon: 'zap'
+            },
+            rose: {
+                gradient: 'from-rose-500 via-pink-600 to-red-600',
+                badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+                btn: 'from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500',
+                border: 'hover:border-rose-500/60',
+                icon: 'heart'
+            }
+        };
+
+        const defaultWebsites = [
+            {
+                id: 'site-1',
+                name: 'Mobile Legends Top-Up',
+                url: 'https://m.mobilelegends.com',
+                category: 'Game Top-Up',
+                description: 'គេហទំព័របញ្ចូលពេជ្រ Mobile Legends: Bang Bang រហ័ស តម្លៃធូរថ្លៃ និងសុវត្ថិភាព ១០០%។',
+                image: '',
+                color: 'sky'
+            },
+            {
+                id: 'site-2',
+                name: 'Free Fire Store',
+                url: 'https://ff.garena.com',
+                category: 'Game Top-Up',
+                description: 'ហាងបញ្ចូលពេជ្រ Free Fire និង Weekly
